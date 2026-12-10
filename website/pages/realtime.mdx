@@ -1,14 +1,15 @@
 ---
 title: Realtime
-description: Subscribe to Convex queries as Kotlin Flows that re-emit when the data changes.
+description: Subscribe to Convex queries as Kotlin Flows that re-run on an interval.
 ---
 
 import { Callout } from 'nextra/components'
 
 # Realtime Subscriptions
 
-The `convex-realtime` module turns a Convex query into a `Flow` that re-emits whenever the
-underlying result changes, so your UI stays live without manual refetching.
+The `convex-realtime` module turns a Convex query into a `Flow` that re-runs the query on an
+interval (every `intervalMs`, 1 second by default) and emits each result, so your UI stays live
+without manual refetching.
 
 ## Subscribe
 
@@ -43,8 +44,9 @@ scope.launch {
 ```
 
 <Callout type="info">
-  The realtime client maintains its own connection. Build it once per deployment and share it,
-  rather than creating one per subscription.
+  `createRealtimeClient` polls the query; it holds no connection of its own. Every emission is a
+  fresh result, even when nothing changed, so add `distinctUntilChanged()` if you only want
+  changes.
 </Callout>
 
 ## When to use it

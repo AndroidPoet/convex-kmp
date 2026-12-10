@@ -19,7 +19,6 @@ apiValidation {
     ignoredProjects.addAll(
         subprojects.map { it.name }.filterNot { it in publishedModules },
     )
-    nonPublicMarkers.add("kotlin.PublishedApi")
 
     // Also track the native/JS klib ABI, not just JVM + Android.
     @OptIn(kotlinx.validation.ExperimentalBCVApi::class)
@@ -101,6 +100,7 @@ subprojects {
     // Generate API reference docs from KDoc for every published module.
     if (name in publishedModules) {
         apply(plugin = "org.jetbrains.dokka")
+        apply(plugin = "org.jetbrains.kotlinx.kover")
     }
 }
 
